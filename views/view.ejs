@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-lg mx-auto mt-10">
+  <h2 class="text-2xl font-bold mb-6 text-center">Student Details</h2>
+
+  <!-- Student Info -->
+  <div class="space-y-4">
+    <div>
+      <span class="text-gray-500 font-medium">Name:</span>
+      <p class="text-gray-900 font-semibold"><%= student.name %></p>
+    </div>
+
+    <div>
+      <span class="text-gray-500 font-medium">Email:</span>
+      <p class="text-gray-900 font-semibold break-all"><%= student.email %></p>
+    </div>
+
+    <div>
+      <span class="text-gray-500 font-medium">College:</span>
+      <p class="text-gray-900 font-semibold"><%= student.college %></p>
+    </div>
+
+    <div>
+      <span class="text-gray-500 font-medium">Phone:</span>
+      <p class="text-gray-900 font-semibold"><%= student.phone %></p>
+    </div>
+
+    <div>
+      <span class="text-gray-500 font-medium">Pincode:</span>
+      <p class="text-gray-900 font-semibold"><%= student.pincode %></p>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="flex justify-between mt-6">
+    <form action="/students" method="GET">
+    <button class="bg-green-500 text-white px-4 py-2 rounded shadow hover:bg-green-600 transition">
+        Save
+    </button>
+    </form>
+
+    <form action="/students/<%= student._id %>/edit" method="GET" >
+    <button class="bg-blue-500 text-white px-4 py-2 rounded shadow hover:bg-blue-600 transition">
+      Edit
+    </button>
+    </form>
+
+    <form action="/students/<%= student._id %>?_method=DELETE" method="POST">
+    <button class="bg-red-500 text-white px-4 py-2 rounded shadow hover:bg-red-600 transition">
+      Delete
+    </button>
+    </form>
+  </div>
+
+  <div class="mt-4 text-center">
+    <a href="/students" class="text-gray-600 hover:underline">Back to Students</a>
+  </div>
+</div>
+
+</body>
+</html>

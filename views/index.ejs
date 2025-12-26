@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+  <!-- Grid Container -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+    <!-- Student Card -->
+    <% for (let student of students) { %>
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div class="bg-blue-600 text-white text-center py-3">
+        <h2 class="text-lg font-bold">Student ID</h2>
+      </div>
+
+      <div class="flex justify-center mt-4">
+        <div class="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 text-xs">
+          Photo
+        </div>
+      </div>
+
+      <div class="px-5 py-4 space-y-2 text-sm">
+        <div>
+          <span class="text-gray-500">Name:</span>
+          <p class="font-semibold"><%= student.name %></p>
+        </div>
+
+        <div>
+          <span class="text-gray-500">Email:</span>
+          <p class="font-semibold break-all"><%= student.email %></p>
+        </div>
+
+        <div>
+          <span class="text-gray-500">Phone:</span>
+          <p class="font-semibold"><%= student.phone %></p>
+        </div>
+
+        <div>
+          <span class="text-gray-500">College:</span>
+          <p class="font-semibold"><%= student.college %></p>
+        </div>
+
+        <div>
+          <span class="text-gray-500">Pincode:</span>
+          <p class="font-semibold"><%= student.pincode %></p>
+        </div>
+      </div>
+
+      <div class="bg-gray-100 text-center py-2 text-xs text-gray-500">
+        <form action="/students/<%= student.id %>/view" method="GET">
+        <button class="px-10">View Student</button>
+        </form>
+      </div>
+    </div>
+<% } %>
+
+  </div>
+
+</body>
+</html>
+
+
